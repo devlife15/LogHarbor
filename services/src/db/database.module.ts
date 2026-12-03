@@ -1,12 +1,14 @@
 import { Pool } from '@neondatabase/serverless';
 import { Global, Module } from '@nestjs/common';
 import { defineRelations } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/neon-serverless';
+import { drizzle, type NeonDatabase } from 'drizzle-orm/neon-serverless';
 import * as schema from './schema.js';
 
 export const DRIZZLE_DB = 'DRIZZLE_DB';
 
 const relations = defineRelations(schema);
+
+export type DrizzleDB = NeonDatabase<typeof relations>;
 
 @Global()
 @Module({
