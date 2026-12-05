@@ -1,23 +1,25 @@
-import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { DRIZZLE_DB, type DrizzleDB } from '../../db/database.module.js';
 import { REDIS_CLIENT } from '../../infra/redis.module.js';
+import { LRU_CACHE, type ApiKeyLRUCache } from '../../infra/cache.module.js';
 import { Redis } from 'ioredis';
 import { api_key } from '../../db/schema.js';
-import { and, count, eq } from 'drizzle-orm';
+import { and, count, eq, isNull } from 'drizzle-orm';
 import { randomBytes } from 'crypto';
 import argon2 from 'argon2';
-import { CachedKey, LAST_USED_HASH, VERSION } from '../../configs/index.js';
-import { LRUCache } from 'lru-cache';
-
-const localCache = new LRUCache<string, CachedKey>({
-  max: 100_000,
-});
+import { LAST_USED_HASH, VERSION } from '../../configs/index.js';
 
 @Injectable()
 export class APIKeyService {
   constructor(
     @Inject(DRIZZLE_DB) private readonly db: DrizzleDB,
     @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    @Inject(LRU_CACHE) private readonly localCache: ApiKeyLRUCache,
   ) {}
 
   private generateKey(): { plaintextKey: string; keyId: string } {
@@ -31,7 +33,7 @@ export class APIKeyService {
     const [result] = await this.db
       .select({ count: count() })
       .from(api_key)
-      .where(eq(api_key.user_id, userId));
+      .where(and(eq(api_key.user_id, userId), isNull(api_key.revoked_at)));
 
     if (result.count >= 5) {
       throw new BadRequestException(
@@ -87,9 +89,10 @@ export class APIKeyService {
       })
       .where(and(eq(api_key.id, keyId), eq(api_key.user_id, userId)));
 
-    await this.redis.del(`lh:api_key${VERSION}:${keyId}`);
+    const normalizedKey = keyId.replace(/-/g, '');
+    await this.redis.del(`lh:api_key:${VERSION}:${normalizedKey}`);
 
-    localCache.delete(`${VERSION}:${keyId}`);
+    this.localCache.delete(`${VERSION}:${normalizedKey}`);
   }
 
   async regenerateApiKey(userId: string, keyId: string) {
@@ -115,33 +118,38 @@ export class APIKeyService {
       })
       .where(and(eq(api_key.id, keyId), eq(api_key.user_id, userId)));
 
-    await this.redis.del(`lh:api_key${VERSION}:${keyId}`);
+    const normalizedKey = keyId.replace(/-/g, '');
+    await this.redis.del(`lh:api_key:${VERSION}:${normalizedKey}`);
 
-    localCache.delete(`${VERSION}:${keyId}`);
+    this.localCache.delete(`${VERSION}:${normalizedKey}`);
 
     return { key: plaintextKey };
   }
 
-  async getApiKeyLastUsed(keyId: string) {
-    const normalizedKey = keyId.replace(/-/g, '');
-
-    const redisValue = await this.redis.hget(LAST_USED_HASH, normalizedKey);
-
-    if (redisValue) {
-      return { last_used_at: new Date(Number(redisValue)) };
-    }
-
+  async getApiKeyLastUsed(userId: string, keyId: string) {
     const record = await this.db.query.api_key.findFirst({
       where: {
         id: keyId,
+        user_id: userId,
       },
       columns: {
         last_used_at: true,
       },
     });
 
+    if (!record) {
+      throw new NotFoundException('API key not found');
+    }
+
+    const normalizedKey = keyId.replace(/-/g, '');
+    const redisValue = await this.redis.hget(LAST_USED_HASH, normalizedKey);
+
+    if (redisValue) {
+      return { last_used_at: new Date(Number(redisValue)) };
+    }
+
     return {
-      last_used_at: record?.last_used_at ?? null,
+      last_used_at: record.last_used_at ?? null,
     };
   }
 }

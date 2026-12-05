@@ -1,13 +1,10 @@
 import { Global, Module } from '@nestjs/common';
 import { LRUCache } from 'lru-cache';
+import { type CachedKey, LRU_SOFT_TTL_MS } from '../configs/index.js';
 
 export const LRU_CACHE = 'LRU_CACHE';
 
-export interface CacheInterface {
-  user_id: string;
-  public_id?: string;
-  last_used?: string;
-}
+export type ApiKeyLRUCache = LRUCache<string, CachedKey>;
 
 @Global()
 @Module({
@@ -15,9 +12,9 @@ export interface CacheInterface {
     {
       provide: LRU_CACHE,
       useFactory: () => {
-        return new LRUCache<string, CacheInterface>({
-          max: 10000,
-          ttl: 5 * 60 * 1000,
+        return new LRUCache<string, CachedKey>({
+          max: 100_000,
+          ttl: LRU_SOFT_TTL_MS,
           updateAgeOnGet: true,
           updateAgeOnHas: false,
           allowStale: false,

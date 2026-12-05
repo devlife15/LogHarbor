@@ -1,7 +1,17 @@
-import { Controller, Delete, Get, Param, Post, Req } from '@nestjs/common';
+import {
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { APIKeyService } from './api-key.service.js';
+import { ClerkAuthGuard } from '../../guards/clerk-auth.guard.js';
 
 @Controller('api-keys')
+@UseGuards(ClerkAuthGuard)
 export class ApiKeyController {
   constructor(private readonly apiKeyService: APIKeyService) {}
 
@@ -17,7 +27,7 @@ export class ApiKeyController {
 
   @Get(':id')
   async apiKeyLastUsed(@Req() req: any, @Param('id') id: string) {
-    return this.apiKeyService.getApiKeyLastUsed(id);
+    return this.apiKeyService.getApiKeyLastUsed(req.user.id, id);
   }
 
   @Delete(':id')
