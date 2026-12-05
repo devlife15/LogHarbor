@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -116,9 +117,14 @@ export function AppShell({
                 href="/overview"
                 className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                <div className="flex size-5 items-center justify-center rounded-md border border-border-strong bg-surface-elevated text-[11px] font-semibold text-foreground">
-                  L
-                </div>
+                <Image
+                  src="/logo.svg"
+                  alt="LogHarbor"
+                  width={40}
+                  height={48}
+                  className="h-5 w-auto"
+                  priority
+                />
                 <span className="text-[13px] font-semibold tracking-[-0.02em] text-foreground">
                   LogHarbor
                 </span>

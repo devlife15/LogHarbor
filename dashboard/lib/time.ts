@@ -25,7 +25,7 @@ export function formatRelativeTime(
   if (Number.isNaN(ms)) return fallback;
 
   const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-  if (diffSec < 45) return "just now";
+  if (diffSec < 45) return "Just now";
 
   const mins = Math.floor(diffSec / 60);
   if (mins < 60) return `${mins}m ago`;

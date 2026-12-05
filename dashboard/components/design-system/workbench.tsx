@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
   Activity,
   AlertTriangle,
@@ -188,9 +189,14 @@ export function DesignSystemWorkbench() {
           {/* Workspace Brand */}
           <div className="flex items-center justify-between px-2 py-1">
             <div className="flex items-center gap-2">
-              <div className="flex size-5 items-center justify-center rounded-md border border-border-strong bg-surface-elevated text-[11px] font-semibold text-foreground">
-                L
-              </div>
+              <Image
+                src="/logo.svg"
+                alt="LogHarbor"
+                width={40}
+                height={48}
+                className="h-5 w-auto"
+                priority
+              />
               <span className="text-[13px] font-semibold tracking-[-0.02em] text-foreground">
                 LogHarbor
               </span>
