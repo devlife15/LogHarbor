@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@clerk/backend": "^3.36.0",
+    "@clickhouse/client": "^1.25.0",
     "@neondatabase/serverless": "^1.2.1",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
@@ -38,6 +39,7 @@
     "drizzle-orm": "^1.0.0-rc.5",
     "ioredis": "^6.1.1",
     "lru-cache": "^11.5.4",
+    "nats": "^2.29.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
