@@ -51,7 +51,7 @@ Instrumented App (Next.js / Node.js)
 ┌────────────────────────────────────────────────────────────────┐
 │                     NestJS API (services/)                     │
 │                                                                │
-│  Data Plane: ApiKeyAuthGuard       Control Plane: ClerkAuthGuard│
+│  Data Plane: ApiKeyAuthGuard      Control Plane: ClerkAuthGuard│
 │    L1 LRU -> L2 Redis -> L3 PG       Clerk JWT verification    │
 │    (HMAC digest)   (Argon2id)        (Dashboard management)    │
 │             │                                   │              │
@@ -75,13 +75,13 @@ Instrumented App (Next.js / Node.js)
 
 ## Repository Structure
 
-| Path | Package | Description |
-| --- | --- | --- |
-| [`services/`](./services) | NestJS 12 API | Control-plane APIs, separated auth guards, Redis/LRU caching, NATS JetStream, ClickHouse schema & workers, Docker Compose |
-| [`dashboard/`](./dashboard) | Next.js 16 Console | Dark-only Obsidian Hairline observability console (`localhost:3001`) + `/design-system` workbench |
-| [`sdks/logharbor-next/`](./sdks/logharbor-next) | TypeScript SDK | Dual ESM/CJS batching transport and structured logger for Next.js & Node.js |
-| [`landing-page/`](./landing-page) | Next.js 16 Site | Marketing site & Clerk sign-in/sign-up portal (`localhost:3000`) |
-| [`docs/`](./docs) | Engineering Docs | Progressive architecture notes, data flows, failure modes, and ADRs |
+| Path                                            | Package            | Description                                                                                                               |
+| ----------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [`services/`](./services)                       | NestJS 12 API      | Control-plane APIs, separated auth guards, Redis/LRU caching, NATS JetStream, ClickHouse schema & workers, Docker Compose |
+| [`dashboard/`](./dashboard)                     | Next.js 16 Console | Dark-only Obsidian Hairline observability console (`localhost:3001`) + `/design-system` workbench                         |
+| [`sdks/logharbor-next/`](./sdks/logharbor-next) | TypeScript SDK     | Dual ESM/CJS batching transport and structured logger for Next.js & Node.js                                               |
+| [`landing-page/`](./landing-page)               | Next.js 16 Site    | Marketing site & Clerk sign-in/sign-up portal (`localhost:3000`)                                                          |
+| [`docs/`](./docs)                               | Engineering Docs   | Progressive architecture notes, data flows, failure modes, and ADRs                                                       |
 
 ---
 
@@ -103,18 +103,19 @@ cd services
 docker compose up -d
 ```
 
-| Service | Port | Endpoint |
-| --- | --- | --- |
-| Redis 7 | `6379` | `localhost:6379` |
-| ClickHouse HTTP / Native | `8123` / `9000` | `http://localhost:8123` |
-| CH-UI (ClickHouse Studio) | `3488` | `http://localhost:3488` |
-| NATS Client / Monitor | `4222` / `8222` | `http://localhost:8222/jsz` |
+| Service                   | Port            | Endpoint                    |
+| ------------------------- | --------------- | --------------------------- |
+| Redis 7                   | `6379`          | `localhost:6379`            |
+| ClickHouse HTTP / Native  | `8123` / `9000` | `http://localhost:8123`     |
+| CH-UI (ClickHouse Studio) | `3488`          | `http://localhost:3488`     |
+| NATS Client / Monitor     | `4222` / `8222` | `http://localhost:8222/jsz` |
 
 ### 2. Configure Environment Variables
 
 Create `.env` files in each package (never commit secrets):
 
 **`services/.env`**
+
 ```env
 PORT=8080
 DATABASE_URL=postgresql://...
@@ -132,6 +133,7 @@ NATS_URL=nats://localhost:4222
 ```
 
 **`dashboard/.env`**
+
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
@@ -139,6 +141,7 @@ NEXT_PUBLIC_SERVER_URI=http://localhost:8080/api/v1
 ```
 
 **`landing-page/.env`**
+
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
