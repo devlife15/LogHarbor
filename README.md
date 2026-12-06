@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dashboard/public/logo.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/logo-light.svg" />
+  <img alt="LogHarbor" src="./dashboard/public/logo.svg" width="52" />
+</picture>
+
 # LogHarbor
 
 **Structured log ingestion, durable event pipelines, and error observability built for modern TypeScript teams.**
