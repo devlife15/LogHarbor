@@ -23,9 +23,9 @@
 
 ## Overview
 
-**LogHarbor** is a developer-first observability platform designed to give application teams a fast, dependable path from raw runtime events to root cause—without the operational overhead of bloated enterprise stacks.
+**LogHarbor** is a developer-first observability platform built to give application teams a fast, dependable path from raw runtime events to root cause, without the operational overhead of heavyweight enterprise stacks.
 
-Instrument your Next.js or Node.js services with a lightweight batching SDK, authenticate ingestion at the edge with sub-millisecond cached key verification, buffer bursts durably through NATS JetStream, and store query-ready telemetry in ClickHouse—all surfaced through a distraction-free, keyboard-first dark console.
+Instrument your Next.js or Node.js services with a lightweight batching SDK, authenticate ingestion at the edge with sub-millisecond cached key verification, buffer bursts durably through NATS JetStream, and store query-ready telemetry in ClickHouse. Everything surfaces in a distraction-free, keyboard-first dark console.
 
 ---
 
@@ -34,9 +34,9 @@ Instrument your Next.js or Node.js services with a lightweight batching SDK, aut
 - **Resilient, non-blocking SDK (`logharbor-next`):** Buffers structured logs in a bounded in-memory queue, flushes by batch threshold or interval, retries transient `5xx`/`429` failures with exponential backoff, supports `keepalive` + graceful process shutdown, and never crashes the host application.
 - **Strict control-plane vs. data-plane security:** Dashboard sessions authenticate with short-lived Clerk JWTs (`ClerkAuthGuard`), while ingestion endpoints accept only scoped `x-api-key` credentials (`ApiKeyAuthGuard`). Leaked ingestion keys can never mint, revoke, or manage account credentials.
 - **3-tier API key verification:** Keys follow a split `LH_<keyId>_<secret>` format hashed at rest with **Argon2id** in PostgreSQL and verified on hot paths via a shared **L1 in-memory LRU → L2 Redis (HMAC-SHA256 digest)** waterfall with digest-scoped negative caching and debounced `last_used` tracking.
-- **Durable asynchronous ingestion:** Incoming log batches are buffered in a file-backed **NATS JetStream** workqueue stream (`LH_LOGS`) with explicit manual acknowledgements—decoupling HTTP ingestion latency from analytical storage writes.
+- **Durable asynchronous ingestion:** Incoming log batches are buffered in a file-backed **NATS JetStream** workqueue stream (`LH_LOGS`) with explicit manual acknowledgements, decoupling HTTP ingestion latency from analytical storage writes.
 - **Columnar analytics storage:** Events land in **ClickHouse** (`MergeTree` with `LowCardinality` columns, monthly partitions, and automatic 30-day TTL retention) for fast time-range and severity filtering.
-- **Focused dark console:** Built from scratch around a monochrome obsidian hairline design system—keyboard navigation (`⌘K`), dense telemetry tables, one-time secret reveal modals, and semantic color reserved strictly for signal.
+- **Focused dark console:** Built from scratch around a monochrome obsidian hairline design system featuring keyboard navigation (`⌘K`), dense telemetry tables, one-time secret reveal modals, and semantic color reserved strictly for signal.
 
 ---
 
