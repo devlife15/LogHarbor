@@ -204,12 +204,6 @@ npm run build
 
 ---
 
-## Documentation
-
-Detailed engineering notes, end-to-end request flows, failure-mode analyses, and Architecture Decision Records (ADRs) are maintained in [`docs/INTERVIEW_NOTES.md`](./docs/INTERVIEW_NOTES.md).
-
----
-
 ## License
 
 MIT
