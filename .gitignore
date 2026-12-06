@@ -1,0 +1,20 @@
+# IDEs & editors
+.vscode/
+.idea/
+.cursor/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & env safety net
+*.log
+.env
+.env.*
+!.env.example
