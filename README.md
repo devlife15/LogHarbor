@@ -107,7 +107,7 @@ docker compose up -d
 | ------------------------- | --------------- | --------------------------- |
 | Redis 7                   | `6379`          | `localhost:6379`            |
 | ClickHouse HTTP / Native  | `8123` / `9000` | `http://localhost:8123`     |
-| CH-UI (ClickHouse Studio) | `3488`          | `http://localhost:3488`     |
+| CH-UI (ClickHouse Studio) | `5521`          | `http://localhost:5521`     |
 | NATS Client / Monitor     | `4222` / `8222` | `http://localhost:8222/jsz` |
 
 ### 2. Configure Environment Variables
