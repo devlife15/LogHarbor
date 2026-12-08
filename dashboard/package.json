@@ -11,6 +11,7 @@
   "dependencies": {
     "@clerk/nextjs": "^7.11.0",
     "@clerk/ui": "^1.47.2",
+    "@logharbor/next": "file:../sdks/logharbor-next",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.3.1",
     "class-validator": "^0.15.1",

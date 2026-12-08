@@ -1,5 +1,5 @@
 {
-  "name": "logharbor-next",
+  "name": "@logharbor/next",
   "version": "1.0.0",
   "description": "Structured logging and error monitoring SDK for Next.js applications using LogHarbor.",
   "author": "Ayan Kumar",
