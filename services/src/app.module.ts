@@ -6,6 +6,7 @@ import { APIKeyModule } from './modules/api-key/api-key.module.js';
 import { DatabaseModule } from './db/database.module.js';
 import { CacheModule } from './infra/cache.module.js';
 import { RedisModule } from './infra/redis.module.js';
+import { LogsModule } from './modules/logs/logs.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { RedisModule } from './infra/redis.module.js';
     DatabaseModule,
     CacheModule,
     RedisModule,
+    LogsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

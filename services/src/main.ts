@@ -1,10 +1,20 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
+import { createLogsTable } from './clickhouse/schema.js';
+import { initNatsStream } from './nats/initStream.js';
+import { startLogsConsumer } from './nats/consumer.js';
 
 async function bootstrap() {
+  await createLogsTable();
+  await initNatsStream();
+  void startLogsConsumer().catch((err) => {
+    console.error('Failed to start logs consumer:', err);
+  });
+
   const app = await NestFactory.create(AppModule, {
-    bodyParser: false,
+    bodyParser: true,
   });
   app.setGlobalPrefix('api');
   app.enableVersioning({

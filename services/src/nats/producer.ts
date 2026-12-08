@@ -1,6 +1,7 @@
 import { getNats } from './index.js';
 
 export async function publishLogBatch(
+  userId: string,
   keyId: string,
   logs: any[],
   serverReceivedAt: number,
@@ -11,6 +12,7 @@ export async function publishLogBatch(
   await js.publish(
     'logs.ingest',
     jc.encode({
+      userId,
       keyId,
       serverReceivedAt,
       timestamp: Date.now(),
