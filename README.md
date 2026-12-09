@@ -81,7 +81,6 @@ Instrumented App (Next.js / Node.js)
 | [`dashboard/`](./dashboard)                     | Next.js 16 Console | Dark-only Obsidian Hairline observability console (`localhost:3001`) + `/design-system` workbench                         |
 | [`sdks/logharbor-next/`](./sdks/logharbor-next) | TypeScript SDK     | Dual ESM/CJS batching transport and structured logger for Next.js & Node.js                                               |
 | [`landing-page/`](./landing-page)               | Next.js 16 Site    | Marketing site & Clerk sign-in/sign-up portal (`localhost:3000`)                                                          |
-| [`docs/`](./docs)                               | Engineering Docs   | Progressive architecture notes, data flows, failure modes, and ADRs                                                       |
 
 ---
 
@@ -196,9 +195,9 @@ npm run build
 - [x] Full API key management lifecycle (create, one-time reveal, list, revoke, regenerate, cache invalidation)
 - [x] Obsidian Hairline dark design system, collapsible inset `AppShell`, and `⌘K` command palette
 - [x] Local Docker stack (Redis 7, ClickHouse 25.7, CH-UI, NATS 2.10 JetStream) & ClickHouse `logs.events` schema
-- [ ] `logharbor-next` SDK logger API & Next.js integration
-- [ ] Log ingestion endpoint (`POST /api/v1/logs/send`) & JetStream → ClickHouse batch worker
-- [ ] Log Explorer query API, filtering, and real-time SSE tail in the console
+- [x] `@logharbor/next` SDK logger API & Next.js integration
+- [x] Log ingestion endpoint (`POST /api/v1/logs/send`) & JetStream → ClickHouse pull worker
+- [x] Log Explorer query API, filtering, and real-time SSE tail in the console
 - [ ] Alert rules, webhook delivery (Slack / Discord / custom), and usage quotas
 - [ ] Error fingerprinting & Sentry-style issue grouping
 

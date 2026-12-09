@@ -79,11 +79,15 @@ function StatusPill({
 }
 
 const severityStyles = {
-  DEBUG: "text-muted-foreground bg-white/[0.04] border-border",
+  DEBUG: "text-purple-300/90 bg-purple-500/10 border-purple-400/20",
   INFO: "text-signal-info bg-signal-info/10 border-signal-info/20",
   WARN: "text-signal-warning bg-signal-warning/10 border-signal-warning/20",
+  WARNING: "text-signal-warning bg-signal-warning/10 border-signal-warning/20",
   ERROR: "text-signal-error bg-signal-error/10 border-signal-error/20",
   FATAL: "text-red-300 bg-red-500/18 border-red-400/30",
+  SUCCESS: "text-signal-success bg-signal-success/10 border-signal-success/20",
+  AUDIT: "text-emerald-300 bg-emerald-500/10 border-emerald-400/20",
+  METRIC: "text-cyan-300 bg-cyan-500/10 border-cyan-400/20",
 } as const;
 
 export type LogSeverity = keyof typeof severityStyles;

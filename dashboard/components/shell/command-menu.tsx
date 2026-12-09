@@ -33,10 +33,9 @@ const COMMAND_ITEMS: Array<{ group: string; items: CommandNavItem[] }> = [
       { label: "Overview", href: "/overview", icon: LayoutGrid, shortcut: "G O" },
       {
         label: "Realtime Logs",
-        href: "/overview#logs",
+        href: "/live-logs",
         icon: Terminal,
-        disabled: true,
-        badge: "Soon",
+        shortcut: "G L",
       },
       {
         label: "Issues & Fingerprints",

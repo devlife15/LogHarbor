@@ -40,13 +40,7 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
     title: "Observe",
     items: [
       { label: "Overview", href: "/overview", icon: LayoutGrid },
-      {
-        label: "Realtime Logs",
-        href: "/logs",
-        icon: Terminal,
-        disabled: true,
-        badge: "Soon",
-      },
+      { label: "Realtime Logs", href: "/live-logs", icon: Terminal },
       {
         label: "Issues",
         href: "/issues",
