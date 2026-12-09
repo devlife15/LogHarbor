@@ -38,6 +38,12 @@ const COMMAND_ITEMS: Array<{ group: string; items: CommandNavItem[] }> = [
         shortcut: "G L",
       },
       {
+        label: "Queries",
+        href: "/queries",
+        icon: Search,
+        shortcut: "G Q",
+      },
+      {
         label: "Issues & Fingerprints",
         href: "/overview#issues",
         icon: ShieldAlert,
