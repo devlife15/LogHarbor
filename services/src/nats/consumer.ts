@@ -3,6 +3,7 @@ import { getNats } from './index.js';
 import { Redis } from 'ioredis';
 import { VERSION } from '../configs/index.js';
 import { clickhouse } from '../clickhouse/client.js';
+import { broadcastLogs } from '../sse/sseRegistry.js';
 
 const redis = new Redis({
   host: process.env.REDIS_HOST || 'localhost',
@@ -137,7 +138,8 @@ export async function startLogsConsumer() {
       }
 
       // todo: usage accumulate later to be filled
-      // todo: broadcast live logs
+
+      broadcastLogs(transformed);
 
       msg.ack();
 
