@@ -2,7 +2,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const toneFill = {
-  default: "bg-foreground/80",
+  default: "bg-primary",
+  brand: "bg-gradient-to-r from-primary to-brand-lime",
+  lime: "bg-brand-lime",
   success: "bg-signal-success",
   warning: "bg-signal-warning",
   error: "bg-signal-error",
@@ -31,8 +33,8 @@ function ProgressBar({
       aria-valuemax={100}
       data-slot="progress-bar"
       className={cn(
-        "w-full overflow-hidden rounded-full bg-white/[0.08]",
-        size === "xs" ? "h-[2px]" : "h-[3px]",
+        "w-full overflow-hidden rounded-full bg-border",
+        size === "xs" ? "h-[3px]" : "h-[4px]",
         className,
       )}
       {...props}

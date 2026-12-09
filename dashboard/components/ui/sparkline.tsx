@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 
 const strokeByTone = {
   neutral: "var(--muted-foreground)",
+  brand: "var(--primary)",
+  lime: "var(--brand-lime)",
   success: "var(--signal-success)",
   warning: "var(--signal-warning)",
   error: "var(--signal-error)",
@@ -11,7 +13,7 @@ const strokeByTone = {
 
 export function Sparkline({
   data,
-  tone = "neutral",
+  tone = "brand",
   width = 56,
   height = 18,
   className,
@@ -54,17 +56,12 @@ export function Sparkline({
       <path
         d={d}
         stroke={strokeByTone[tone]}
-        strokeWidth="1.25"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        opacity={0.85}
+        opacity={0.9}
       />
-      <circle
-        cx={last.x}
-        cy={last.y}
-        r="1.75"
-        fill={strokeByTone[tone]}
-      />
+      <circle cx={last.x} cy={last.y} r="2" fill={strokeByTone[tone]} />
     </svg>
   );
 }
@@ -76,7 +73,9 @@ export interface BreakdownSegment {
 }
 
 const segmentBg = {
-  neutral: "bg-white/25",
+  neutral: "bg-subtle-foreground/45",
+  brand: "bg-primary",
+  lime: "bg-brand-lime",
   success: "bg-signal-success",
   warning: "bg-signal-warning",
   error: "bg-signal-error",
@@ -94,11 +93,14 @@ export function SegmentedBar({
 
   return (
     <div className={cn("space-y-2.5", className)}>
-      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06] gap-[2px]">
+      <div className="flex h-2 w-full gap-[3px] overflow-hidden rounded-full bg-border-subtle">
         {segments.map((segment) => (
           <div
             key={segment.label}
-            className={cn("h-full first:rounded-l-full last:rounded-r-full", segmentBg[segment.tone])}
+            className={cn(
+              "h-full first:rounded-l-full last:rounded-r-full transition-all duration-300",
+              segmentBg[segment.tone],
+            )}
             style={{ width: `${(segment.value / total) * 100}%` }}
           />
         ))}
@@ -107,10 +109,10 @@ export function SegmentedBar({
         {segments.map((segment) => (
           <div key={segment.label} className="flex items-center gap-1.5">
             <span
-              className={cn("size-1.5 rounded-full", segmentBg[segment.tone])}
+              className={cn("size-2 rounded-full", segmentBg[segment.tone])}
             />
             <span className="text-muted-foreground">{segment.label}</span>
-            <span className="tabular font-mono text-foreground">
+            <span className="tabular font-mono font-medium text-foreground">
               {segment.value.toLocaleString("en-US")}
             </span>
           </div>

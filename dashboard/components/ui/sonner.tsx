@@ -1,22 +1,25 @@
 "use client";
 
 import { Toaster as Sonner, type ToasterProps } from "sonner";
+import { useTheme } from "@/app/providers/theme-provider";
 
 function Toaster(props: ToasterProps) {
+  const { theme } = useTheme();
+
   return (
     <Sonner
-      theme="dark"
+      theme={theme}
       position="bottom-right"
       toastOptions={{
         classNames: {
           toast:
-            "elevated-surface !rounded-lg !border !border-white/12 !bg-[#18181C] !text-[#F4F4F6] !text-xs !shadow-2xl",
-          title: "!text-[12px] !font-medium !text-[#F4F4F6]",
-          description: "!text-[11px] !text-[#A1A1AA]",
+            "elevated-surface !rounded-xl !border !border-border-strong !bg-popover !text-popover-foreground !text-xs !shadow-2xl",
+          title: "!text-[12px] !font-semibold !text-popover-foreground",
+          description: "!text-[11px] !text-muted-foreground",
           actionButton:
-            "!bg-[#F4F4F6] !text-[#0A0A0B] !text-[11px] !font-medium !rounded-md",
+            "!bg-primary !text-primary-foreground !text-[11px] !font-medium !rounded-md",
           cancelButton:
-            "!bg-white/[0.06] !text-[#A1A1AA] !text-[11px] !rounded-md",
+            "!bg-surface-hover !text-foreground-secondary !text-[11px] !rounded-md",
         },
       }}
       {...props}

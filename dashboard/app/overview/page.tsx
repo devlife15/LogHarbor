@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { ArrowUpRight, KeyRound, Radio } from "lucide-react";
+import {
+  Activity,
+  AlertOctagon,
+  ArrowUpRight,
+  Database,
+  KeyRound,
+  Layers,
+  Radio,
+} from "lucide-react";
 import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
 import { MetricStrip } from "@/components/ui/metric-strip";
@@ -31,7 +39,7 @@ export default function OverviewPage() {
               events.
             </p>
           </div>
-          <StatusPill tone="neutral">Awaiting first ingestion</StatusPill>
+          <StatusPill tone="brand">Awaiting live telemetry</StatusPill>
         </div>
 
         <MetricStrip
@@ -39,22 +47,30 @@ export default function OverviewPage() {
             {
               label: "Events ingested (24h)",
               value: 0,
+              icon: <Database />,
+              accent: "brand",
               sublabel: "No events received yet",
             },
             {
               label: "Error rate",
               value: "—",
-              sublabel: "Requires ClickHouse pipeline",
+              icon: <AlertOctagon />,
+              accent: "error",
+              sublabel: "Requires ClickHouse stats API",
             },
             {
               label: "Active issues",
               value: 0,
+              icon: <Activity />,
+              accent: "warning",
               sublabel: "Fingerprinting planned",
             },
             {
               label: "Queue backlog",
               value: 0,
               unit: "jobs",
+              icon: <Layers />,
+              accent: "lime",
               sublabel: "NATS JetStream pending",
             },
           ]}

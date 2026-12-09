@@ -3,11 +3,13 @@
 import * as React from "react";
 import {
   AlertTriangle,
+  Clock,
   KeyRound,
   Loader2,
   Lock,
   Plus,
   RefreshCw,
+  ShieldOff,
   Trash2,
   X,
 } from "lucide-react";
@@ -318,13 +320,15 @@ export default function ApiKeysPage() {
           </p>
         </div>
 
-        {/* Hairline Metric Strip */}
+        {/* Elevated KPI Cards */}
         <MetricStrip
           items={[
             {
               label: "Active keys",
               value: activeCount,
               unit: `/ ${MAX_ACTIVE_KEYS}`,
+              icon: <KeyRound />,
+              accent: limitReached ? "warning" : "brand",
               progress: (activeCount / MAX_ACTIVE_KEYS) * 100,
               sublabel: limitReached
                 ? "Quota reached"
@@ -333,11 +337,15 @@ export default function ApiKeysPage() {
             {
               label: "Revoked keys",
               value: revokedCount,
+              icon: <ShieldOff />,
+              accent: revokedCount > 0 ? "error" : "neutral",
               sublabel: "Immediately invalidated",
             },
             {
               label: "Last generated",
               value: lastGeneratedAgo,
+              icon: <Clock />,
+              accent: "lime",
               sublabel:
                 keys.length > 0 ? `${keys.length} total keys` : "No keys yet",
             },
@@ -345,8 +353,8 @@ export default function ApiKeysPage() {
         />
 
         {/* Compact Security Notice */}
-        <div className="flex items-start gap-2.5 bg-surface-subtle/50 px-3.5 py-2.5 border border-border rounded-lg text-foreground-secondary text-xs">
-          <Lock className="mt-0.5 size-3.5 text-muted-foreground shrink-0" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-brand-border bg-brand-soft/60 px-3.5 py-2.5 text-xs text-foreground-secondary">
+          <Lock className="mt-0.5 size-3.5 shrink-0 text-primary" />
           <p className="leading-5">
             <span className="font-medium text-foreground">Key security:</span>{" "}
             Treat API keys like passwords — never commit them to version control

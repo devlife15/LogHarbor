@@ -41,7 +41,7 @@ function CopyBar({
     <div
       data-slot="copy-bar"
       className={cn(
-        "flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-subtle px-3 py-2 font-mono text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]",
+        "flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-subtle px-3 py-2 font-mono text-xs shadow-2xs",
         className,
       )}
     >

@@ -2,8 +2,11 @@
 
 import * as React from "react";
 import {
+  AlertOctagon,
+  AlertTriangle,
   Check,
   Clipboard,
+  Layers,
   Pause,
   Play,
   Radio,
@@ -483,12 +486,14 @@ export default function LiveLogsPage() {
           </p>
         </div>
 
-        {/* Hairline Metric Strip */}
+        {/* Elevated KPI Cards */}
         <MetricStrip
           items={[
             {
               label: "Events in buffer",
               value: filteredLogs.length.toLocaleString("en-US"),
+              icon: <Radio />,
+              accent: "brand",
               sublabel:
                 filteredLogs.length === logs.length
                   ? `Showing up to ${MAX_BUFFERED_LOGS}`
@@ -497,6 +502,8 @@ export default function LiveLogsPage() {
             {
               label: "Errors",
               value: counts.byLevel.error.toLocaleString("en-US"),
+              icon: <AlertOctagon />,
+              accent: counts.byLevel.error > 0 ? "error" : "success",
               delta:
                 counts.byLevel.error > 0
                   ? { text: "Needs attention", tone: "error" }
@@ -505,6 +512,8 @@ export default function LiveLogsPage() {
             {
               label: "Warnings",
               value: counts.byLevel.warning.toLocaleString("en-US"),
+              icon: <AlertTriangle />,
+              accent: counts.byLevel.warning > 0 ? "warning" : "info",
               delta:
                 counts.byLevel.warning > 0
                   ? { text: "Elevated", tone: "warning" }
@@ -513,6 +522,8 @@ export default function LiveLogsPage() {
             {
               label: "Active services",
               value: counts.serviceCount,
+              icon: <Layers />,
+              accent: "lime",
               sublabel: "Distinct sources in view",
             },
           ]}

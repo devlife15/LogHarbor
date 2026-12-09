@@ -43,13 +43,11 @@ function SegmentedControl<T extends string>({
             aria-selected={active}
             onClick={() => onValueChange(option.value)}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-md font-medium whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-              size === "sm"
-                ? "h-6 px-2 text-[11px]"
-                : "h-7 px-2.5 text-xs",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-md font-medium whitespace-nowrap transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+              size === "sm" ? "h-6 px-2 text-[11px]" : "h-7 px-2.5 text-xs",
               active
-                ? "bg-surface-active text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                : "text-muted-foreground hover:text-foreground-secondary",
+                ? "bg-brand-soft text-primary shadow-2xs ring-1 ring-brand-border dark:text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             <span>{option.label}</span>
@@ -57,7 +55,7 @@ function SegmentedControl<T extends string>({
               <span
                 className={cn(
                   "tabular font-mono text-[10px]",
-                  active ? "text-foreground-secondary" : "text-subtle-foreground",
+                  active ? "text-primary dark:text-brand-lime" : "text-subtle-foreground",
                 )}
               >
                 {option.count}

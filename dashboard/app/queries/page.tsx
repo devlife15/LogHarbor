@@ -2,9 +2,12 @@
 
 import * as React from "react";
 import {
+  Activity,
+  AlertOctagon,
   AlertTriangle,
   Check,
   Clipboard,
+  Database,
   Loader2,
   Play,
   RefreshCw,
@@ -26,6 +29,7 @@ import {
 } from "@/components/ui/status-pill";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { MetricStrip } from "@/components/ui/metric-strip";
+import { SegmentedBar, type BreakdownSegment } from "@/components/ui/sparkline";
 import {
   HairlineTable,
   HairlineTableBody,
@@ -307,17 +311,38 @@ export default function QueriesPage() {
   const stats = React.useMemo(() => {
     let errors = 0;
     let warnings = 0;
+    let info = 0;
+    let success = 0;
+    let metric = 0;
+    let audit = 0;
+    let debug = 0;
     for (const r of rows) {
       if (r.levelLower === "error" || r.levelLower === "fatal") errors += 1;
       else if (r.levelLower === "warning" || r.levelLower === "warn") {
         warnings += 1;
-      }
+      } else if (r.levelLower === "info") info += 1;
+      else if (r.levelLower === "success") success += 1;
+      else if (r.levelLower === "metric") metric += 1;
+      else if (r.levelLower === "audit") audit += 1;
+      else if (r.levelLower === "debug") debug += 1;
     }
+
+    const segments: BreakdownSegment[] = [
+      { label: "Error", value: errors, tone: "error" as const },
+      { label: "Warning", value: warnings, tone: "warning" as const },
+      { label: "Info", value: info, tone: "info" as const },
+      { label: "Success", value: success, tone: "success" as const },
+      { label: "Metric", value: metric, tone: "lime" as const },
+      { label: "Audit", value: audit, tone: "brand" as const },
+      { label: "Debug", value: debug, tone: "neutral" as const },
+    ].filter((segment) => segment.value > 0);
+
     return {
       matched: rows.length,
       total24h: data?.totalCount ?? 0,
       errors,
       warnings,
+      segments,
     };
   }, [rows, data?.totalCount]);
 
@@ -417,30 +442,38 @@ export default function QueriesPage() {
           ) : null}
         </div>
 
-        {/* Hairline Metric Strip */}
+        {/* Elevated KPI Cards */}
         <MetricStrip
           items={[
             {
               label: "Matched rows",
               value: stats.matched.toLocaleString("en-US"),
               sublabel: `Window: last ${appliedFilters.range}`,
+              icon: <Search />,
+              accent: "brand",
             },
             {
               label: "Events (24h)",
               value: stats.total24h.toLocaleString("en-US"),
               sublabel: "Total project volume",
+              icon: <Database />,
+              accent: "lime",
             },
             {
               label: "Errors in results",
               value: stats.errors.toLocaleString("en-US"),
+              icon: <AlertOctagon />,
+              accent: stats.errors > 0 ? "error" : "success",
               delta:
                 stats.errors > 0
                   ? { text: "Needs review", tone: "error" }
-                  : { text: "None", tone: "success" },
+                  : { text: "Clean", tone: "success" },
             },
             {
               label: "Warnings in results",
               value: stats.warnings.toLocaleString("en-US"),
+              icon: <Activity />,
+              accent: stats.warnings > 0 ? "warning" : "info",
               delta:
                 stats.warnings > 0
                   ? { text: "Elevated", tone: "warning" }
@@ -450,7 +483,7 @@ export default function QueriesPage() {
         />
 
         {/* Structured Query Bar */}
-        <div className="space-y-3 rounded-xl border border-border bg-surface-subtle/50 p-3.5">
+        <div className="kpi-card space-y-3 rounded-xl p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex min-w-[240px] flex-1 items-center">
               <Search
@@ -514,7 +547,7 @@ export default function QueriesPage() {
                 {activeFilterPills.map((pill) => (
                   <span
                     key={pill}
-                    className="rounded-md border border-signal-info/25 bg-signal-info/10 px-1.5 py-0.5 font-mono text-[10px] text-signal-info"
+                    className="rounded-md border border-brand-border bg-brand-soft px-1.5 py-0.5 font-mono text-[10px] font-medium text-primary"
                   >
                     {pill}
                   </span>
@@ -522,6 +555,12 @@ export default function QueriesPage() {
               </>
             ) : null}
           </div>
+
+          {stats.segments.length > 0 ? (
+            <div className="border-t border-border-subtle pt-3">
+              <SegmentedBar segments={stats.segments} />
+            </div>
+          ) : null}
         </div>
 
         {/* Results Table / Loading / Error / Empty */}

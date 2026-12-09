@@ -9,7 +9,7 @@ function HairlineTable({
   return (
     <div
       data-slot="hairline-table-wrapper"
-      className="w-full overflow-x-auto rounded-xl border border-border bg-panel"
+      className="kpi-card w-full overflow-x-auto rounded-xl"
     >
       <table
         data-slot="hairline-table"
@@ -30,7 +30,7 @@ function HairlineTableHeader({
     <thead
       data-slot="hairline-table-header"
       className={cn(
-        "border-b border-border bg-surface-subtle/60 text-[11px] font-medium text-muted-foreground",
+        "border-b border-border bg-surface-subtle/80 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ function HairlineTableRow({
     <tr
       data-slot="hairline-table-row"
       className={cn(
-        "group/row transition-colors duration-100 hover:bg-surface-hover/70",
+        "group/row transition-colors duration-100 hover:bg-brand-soft/45",
         className,
       )}
       {...props}
@@ -116,16 +116,16 @@ function HairlineTableEmpty({
     <div
       data-slot="hairline-table-empty"
       className={cn(
-        "flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface-subtle/35 px-6 py-10 text-center",
+        "flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-surface-subtle/50 px-6 py-10 text-center",
         className,
       )}
     >
       {icon ? (
-        <div className="mb-3 flex size-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted-foreground">
+        <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-brand-border bg-brand-soft text-primary">
           {icon}
         </div>
       ) : null}
-      <p className="text-[13px] font-medium text-foreground">{title}</p>
+      <p className="text-[13px] font-semibold text-foreground">{title}</p>
       {description ? (
         <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">
           {description}

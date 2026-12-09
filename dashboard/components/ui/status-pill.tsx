@@ -3,20 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const statusPillVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap select-none",
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap select-none",
   {
     variants: {
       tone: {
         neutral:
-          "border-border bg-white/[0.04] text-foreground-secondary",
+          "border-border bg-surface-hover/80 text-foreground-secondary",
+        brand:
+          "border-brand-border bg-brand-soft text-primary",
+        lime:
+          "border-brand-lime/30 bg-brand-lime-soft text-brand-lime-foreground",
         success:
-          "border-signal-success/20 bg-signal-success/10 text-signal-success",
+          "border-signal-success/25 bg-signal-success/12 text-signal-success",
         warning:
-          "border-signal-warning/20 bg-signal-warning/10 text-signal-warning",
+          "border-signal-warning/25 bg-signal-warning/12 text-signal-warning",
         error:
-          "border-signal-error/20 bg-signal-error/10 text-signal-error",
+          "border-signal-error/25 bg-signal-error/12 text-signal-error",
         info:
-          "border-signal-info/20 bg-signal-info/10 text-signal-info",
+          "border-signal-info/25 bg-signal-info/12 text-signal-info",
       },
     },
     defaultVariants: {
@@ -25,8 +29,13 @@ const statusPillVariants = cva(
   },
 );
 
-const dotColors: Record<NonNullable<VariantProps<typeof statusPillVariants>["tone"]>, string> = {
+const dotColors: Record<
+  NonNullable<VariantProps<typeof statusPillVariants>["tone"]>,
+  string
+> = {
   neutral: "bg-muted-foreground",
+  brand: "bg-primary",
+  lime: "bg-brand-lime",
   success: "bg-signal-success",
   warning: "bg-signal-warning",
   error: "bg-signal-error",
@@ -79,15 +88,24 @@ function StatusPill({
 }
 
 const severityStyles = {
-  DEBUG: "text-purple-300/90 bg-purple-500/10 border-purple-400/20",
-  INFO: "text-signal-info bg-signal-info/10 border-signal-info/20",
-  WARN: "text-signal-warning bg-signal-warning/10 border-signal-warning/20",
-  WARNING: "text-signal-warning bg-signal-warning/10 border-signal-warning/20",
-  ERROR: "text-signal-error bg-signal-error/10 border-signal-error/20",
-  FATAL: "text-red-300 bg-red-500/18 border-red-400/30",
-  SUCCESS: "text-signal-success bg-signal-success/10 border-signal-success/20",
-  AUDIT: "text-emerald-300 bg-emerald-500/10 border-emerald-400/20",
-  METRIC: "text-cyan-300 bg-cyan-500/10 border-cyan-400/20",
+  DEBUG:
+    "text-violet-700 bg-violet-500/12 border-violet-500/25 dark:text-violet-300 dark:bg-violet-500/15 dark:border-violet-400/25",
+  INFO:
+    "text-blue-700 bg-blue-500/12 border-blue-500/25 dark:text-sky-300 dark:bg-sky-500/15 dark:border-sky-400/25",
+  WARN:
+    "text-amber-700 bg-amber-500/12 border-amber-500/25 dark:text-amber-300 dark:bg-amber-500/15 dark:border-amber-400/25",
+  WARNING:
+    "text-amber-700 bg-amber-500/12 border-amber-500/25 dark:text-amber-300 dark:bg-amber-500/15 dark:border-amber-400/25",
+  ERROR:
+    "text-red-700 bg-red-500/12 border-red-500/25 dark:text-rose-300 dark:bg-rose-500/15 dark:border-rose-400/25",
+  FATAL:
+    "text-red-800 bg-red-500/18 border-red-500/35 dark:text-red-200 dark:bg-red-500/22 dark:border-red-400/35",
+  SUCCESS:
+    "text-emerald-700 bg-emerald-500/12 border-emerald-500/25 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-400/25",
+  AUDIT:
+    "text-indigo-700 bg-indigo-500/12 border-indigo-500/25 dark:text-indigo-300 dark:bg-indigo-500/15 dark:border-indigo-400/25",
+  METRIC:
+    "text-lime-800 bg-lime-500/15 border-lime-600/25 dark:text-lime-300 dark:bg-lime-400/14 dark:border-lime-400/25",
 } as const;
 
 export type LogSeverity = keyof typeof severityStyles;
@@ -103,7 +121,7 @@ function SeverityTag({
     <span
       data-slot="severity-tag"
       className={cn(
-        "inline-flex items-center justify-center rounded border px-1.5 py-[2px] font-mono text-[10px] font-medium leading-none tracking-[0.04em] uppercase",
+        "inline-flex items-center justify-center rounded-md border px-1.5 py-[2.5px] font-mono text-[10px] font-semibold leading-none tracking-[0.04em] uppercase",
         severityStyles[level],
         className,
       )}
