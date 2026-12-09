@@ -60,11 +60,7 @@ export function createLogger(config: LoggerConfig | OMLTransportOptions) {
     success: createTypeMethod("success"),
     flush: () => transport.flush(),
     shutdown: () => transport.shutdown(),
-    // get: (filters?: Record<string, any>) => {
-    //   transport.get(filters);
-    // },
-    // stream: (filters?: Record<string, any>) => {
-    //   transport.stream(filters);
-    // },
+    get: (filters?: Record<string, any>) => transport.get(filters),
+    stream: (filters?: Record<string, any>) => transport.stream(filters),
   };
 }

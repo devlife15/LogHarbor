@@ -192,4 +192,86 @@ export class OMLTransport {
       if (this.buffer.length >= before) break;
     }
   }
+
+  private buildQueryString(filters?: Record<string, any>): string {
+    if (!filters) return "";
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(filters)) {
+      if (value !== undefined && value !== null && value !== "") {
+        params.set(key, String(value));
+      }
+    }
+    const qs = params.toString();
+    return qs ? `?${qs}` : "";
+  }
+
+  private getReadHeaders(): Record<string, string> {
+    return {
+      "x-api-key": this.apiKey,
+      ...(this.appName ? { "x-lh-app-name": this.appName } : {}),
+      ...(this.environment ? { "x-lh-env": this.environment } : {}),
+    };
+  }
+
+  public async get(filters?: Record<string, any>) {
+    const headers = this.getReadHeaders();
+    const qs = this.buildQueryString(filters);
+
+    const res = await fetch(`${this.baseUrl}/logs${qs}`, { headers });
+
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`LH get failed (${res.status}): ${text.slice(0, 200)}`);
+    }
+    return res.json();
+  }
+
+  public stream(filters?: Record<string, any>): {
+    body: ReadableStream<Uint8Array>;
+  } {
+    const qs = this.buildQueryString(filters);
+    const url = `${this.baseUrl}/logs/stream${qs}`;
+    const headers = this.getReadHeaders();
+
+    const abortController = new AbortController();
+
+    const readable = new ReadableStream<Uint8Array>({
+      start: async (controller) => {
+        try {
+          const res = await fetch(url, {
+            headers,
+            signal: abortController.signal,
+          });
+
+          if (!res.ok || !res.body) {
+            const text = await res.text().catch(() => "");
+            controller.error(
+              new Error(
+                `Upstream stream unavailable (${res.status}): ${text.slice(0, 200)}`,
+              ),
+            );
+            return;
+          }
+
+          const reader = res.body.getReader();
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (value) controller.enqueue(value);
+          }
+          controller.close();
+        } catch (error) {
+          if (!abortController.signal.aborted) {
+            controller.error(error);
+          }
+        }
+      },
+      cancel() {
+        abortController.abort();
+      },
+    });
+    return {
+      body: readable,
+    };
+  }
 }
